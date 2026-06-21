@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="NK Mushrooms - Farm-fresh, chemical-free oyster mushrooms grown with love and delivered fresh across Tamil Nadu, India. Shop 250g, 500g, 1kg packs & grow kits.">
+  <meta name="keywords"
+    content="oyster mushrooms, fresh mushrooms, mushroom farm, Tamil Nadu, organic mushrooms, mushroom grow kit, bulk mushrooms, NK Mushrooms">
+  <meta name="author" content="NK Mushrooms">
+  <title>NK Mushrooms | Premium Oyster Mushrooms & Grow Kits Tamil Nadu</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Boxicons for Modern Premium Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- Link Custom Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Local Business Schema Markup -->
+  <script type="application/ld+json" id="local-business-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "NK Mushrooms",
+      "image": "images/oyster_hero.png",
+      "@id": "https://nkmushrooms.com",
+      "url": "https://nkmushrooms.com",
+      "telephone": "+918778933656",
+      "priceRange": "₹₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "NK Mushroom Farm, Organic Lane",
+        "addressLocality": "Gingee, Villupuram",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "604202",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 12.162035,
+        "longitude": 79.599797
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "19:00"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- Global Header -->
+  <header class="main-header" id="main-header">
+    <div class="header-container container">
+      <!-- Logo -->
+      <a href="#/" class="logo" id="logo-link">
+        <img src="images/nk_logo.png" alt="NK Mushrooms Logo" class="brand-logo-img">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-menu" id="nav-menu-desktop">
+        <a href="#/" class="nav-link active" data-view="home">Home</a>
+        <a href="#/shop" class="nav-link" data-view="shop">Shop</a>
+        <a href="#/recipes" class="nav-link" data-view="recipes">Recipes</a>
+        <a href="#/about" class="nav-link" data-view="about">About Us</a>
+        <a href="#/contact" class="nav-link" data-view="contact">Contact</a>
+        <a href="#/bulk" class="nav-link" data-view="bulk">Bulk Orders</a>
+
+      </nav>
+
+      <!-- Action Icons (Cart, Wishlist, Theme) -->
+      <div class="header-actions">
+        <!-- Wishlist Toggle -->
+        <button class="action-btn" id="wishlist-toggle-btn" aria-label="Open Wishlist">
+          <i class="bx bx-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <!-- Cart Toggle -->
+        <button class="action-btn" id="cart-toggle-btn" aria-label="Open Cart">
+          <i class="bx bx-shopping-bag"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Admin Dashboard Link -->
+        <a href="#/admin" class="admin-link-btn" id="admin-nav-btn" title="Admin Dashboard">
+          <i class="bx bx-cog"></i>
+        </a>
+
+        <!-- Hamburger for Mobile -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+          <i class="bx bx-menu-alt-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Menu -->
+  <div class="mobile-sidebar" id="mobile-sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title"><i class="bx bx-leaf"></i> Menu</span>
+      <button class="close-sidebar-btn" id="close-sidebar-btn"><i class="bx bx-x"></i></button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#/" class="mobile-nav-link active" data-view="home">Home</a>
+      <a href="#/shop" class="mobile-nav-link" data-view="shop">Shop</a>
+      <a href="#/recipes" class="mobile-nav-link" data-view="recipes">Recipes</a>
+      <a href="#/about" class="mobile-nav-link" data-view="about">About Us</a>
+      <a href="#/contact" class="mobile-nav-link" data-view="contact">Contact</a>
+      <a href="#/bulk" class="mobile-nav-link" data-view="bulk">Bulk Orders</a>
+
+      <hr class="sidebar-divider">
+      <a href="#/admin" class="mobile-nav-link admin-mobile-nav" data-view="admin"><i class="bx bx-cog"></i> Admin
+        Dashboard</a>
+    </nav>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <span class="cart-drawer-title"><i class="bx bx-shopping-bag"></i> Your Basket</span>
+      <button class="close-cart-btn" id="close-cart-btn"><i class="bx bx-x"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-items">
+      <!-- Dynamic cart items list -->
+      <div class="empty-cart-message">
+        <i class="bx bx-shopping-bag empty-icon"></i>
+        <p>Your basket is currently empty.</p>
+        <a href="#/shop" class="btn btn-primary close-cart-and-shop">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cart-drawer-subtotal">₹0.00</span>
+      </div>
+      <div class="cart-summary-line delivery-line">
+        <span>Delivery (Zone-based)</span>
+        <span id="cart-drawer-delivery">Calculated next</span>
+      </div>
+      <div class="cart-actions-row">
+        <a href="#/cart" class="btn btn-secondary view-cart-page-btn" id="go-to-cart-page-btn">View Detailed Cart</a>
+      </div>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- Wishlist Drawer -->
+  <div class="wishlist-drawer" id="wishlist-drawer">
+    <div class="wishlist-drawer-header">
+      <span class="wishlist-drawer-title"><i class="bx bx-heart"></i> Your Wishlist</span>
+      <button class="close-wishlist-btn" id="close-wishlist-btn"><i class="bx bx-x"></i></button>
+    </div>
+    <div class="wishlist-drawer-body" id="wishlist-drawer-items">
+      <!-- Dynamic wishlist items list -->
+      <div class="empty-wishlist-message">
+        <i class="bx bx-heart empty-icon"></i>
+        <p>No items in your wishlist yet.</p>
+        <a href="#/shop" class="btn btn-primary close-wishlist-and-shop">Explore Shop</a>
+      </div>
+    </div>
+  </div>
+  <div class="wishlist-overlay" id="wishlist-overlay"></div>
+
+  <!-- Page Content Container -->
+  <main class="page-container" id="page-container">
+
+    <!-- 1. HOME VIEW -->
+    <section class="page-view active" id="home-view">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-container container">
+          <div class="hero-content">
+            <span class="hero-badge">100% Farm-Fresh & Chemical-Free</span>
+            <h1 class="hero-title">Fresh Oyster Mushrooms Delivered to Your Doorstep</h1>
+            <p class="hero-subtitle">Farm-fresh, chemical-free oyster mushrooms grown with care and delivered across
+              Tamil Nadu.</p>
+            <div class="hero-ctas">
+              <a href="#/shop" class="btn btn-primary hero-btn-shop">Shop Now <i class="bx bx-right-arrow-alt"></i></a>
+              <a href="https://wa.me/918778933656?text=Hello%20NK%20Mushrooms,%20I'd%20like%20to%20order%20fresh%20oyster%20mushrooms."
+                target="_blank" class="btn btn-whatsapp-outline hero-btn-wa">
+                <i class="bx bxl-whatsapp"></i> Contact on WhatsApp
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <span class="stat-num">4.9<i class="bx bxs-star star-icon"></i></span>
+                <span class="stat-label">Customer Rating</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="stat-num">10k+</span>
+                <span class="stat-label">Packs Delivered</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="stat-num">24h</span>
+                <span class="stat-label">Harvest to Door</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image-wrapper">
+            <img src="images/oyster_hero.png" alt="Fresh White Oyster Mushrooms Cultivation" class="hero-img">
+            <div class="floating-badge badge-top">
+              <i class="bx bx-check-shield"></i> Clean Cultivation
+            </div>
+            <div class="floating-badge badge-bottom">
+              <i class="bx bx-time-five"></i> Freshly Harvested Today
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="features-section section-padding bg-light">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bx bx-basket"></i></div>
+              <h3 class="feature-title">Fresh Daily Harvest</h3>
+              <p class="feature-desc">We harvest oyster mushrooms daily to guarantee they reach your kitchen at peak
+                freshness.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bx bx-shield-quarter"></i></div>
+              <h3 class="feature-title">Chemical Free</h3>
+              <p class="feature-desc">Grown organically with zero chemical pesticides or enhancers. Completely safe for
+                family consumption.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bx bx-run"></i></div>
+              <h3 class="feature-title">Fast Delivery</h3>
+              <p class="feature-desc">Fast-shipping delivery system designed to ship fresh produce right across Tamil
+                Nadu cities.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bx bx-rupee"></i></div>
+              <h3 class="feature-title">Farm Direct Pricing</h3>
+              <p class="feature-desc">No middleman. You receive high-grade premium organic produce at fair, direct farm
+                rates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Preview Section -->
+      <div class="about-preview-section section-padding">
+        <div class="container grid-2">
+          <div class="about-preview-img-wrapper">
+            <img src="images/farm_gallery.png" alt="NK Oyster Mushroom Farming Cultivation Room"
+              class="about-preview-img">
+            <div class="experience-year-badge">
+              <span class="exp-num">100%</span>
+              <span class="exp-text">Organic Farms</span>
+            </div>
+          </div>
+          <div class="about-preview-content">
+            <span class="section-badge">Our Roots</span>
+            <h2 class="section-title">Premium Oyster Mushrooms Grown with Dedication</h2>
+            <p class="about-preview-text">NK Mushrooms began with a simple mission: to supply fresh, nutritious, and
+              high-quality oyster mushrooms directly from our farms to households and kitchens across Tamil Nadu.</p>
+            <p class="about-preview-text">Our farm uses clean, climate-controlled environmental parameters and organic
+              agriculture techniques. Each batch is closely monitored, hand-harvested, and packaged under strict hygiene
+              protocols.</p>
+            <ul class="about-preview-checklist">
+              <li><i class="bx bx-check-circle"></i> Sustainable agricultural straw substrates</li>
+              <li><i class="bx bx-check-circle"></i> Temperature and humidity-controlled grow tunnels</li>
+              <li><i class="bx bx-check-circle"></i> Carefully sealed eco-friendly fresh storage packaging</li>
+            </ul>
+            <a href="#/about" class="btn btn-secondary">Learn Our Story <i class="bx bx-right-arrow-alt"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Preview Section -->
+      <div class="products-preview-section section-padding bg-beige">
+        <div class="container">
+          <div class="section-header-center">
+            <span class="section-badge">Best Sellers</span>
+            <h2 class="section-title">Order Fresh Oyster Mushrooms</h2>
+            <p class="section-subtitle">Select from our fresh packs or DIY cultivation kits, shipped directly from our
+              harvest facility.</p>
+          </div>
+          <div class="products-preview-grid" id="home-products-grid">
+            <!-- Dynamic products inserted here -->
+          </div>
+          <div class="center-btn-row">
+            <a href="#/shop" class="btn btn-primary">Browse Entire Catalog <i class="bx bx-store"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us & Nutrition Section -->
+      <div class="nutrition-benefits-section section-padding">
+        <div class="container">
+          <div class="section-header-center">
+            <span class="section-badge">Nutritional Superfood</span>
+            <h2 class="section-title">Why Oyster Mushrooms?</h2>
+            <p class="section-subtitle">Oyster mushrooms (Pleurotus ostreatus) are not only delicious but also packed
+              with essential vitamins and wellness properties.</p>
+          </div>
+          <div class="nutrition-grid">
+            <div class="nutrition-card">
+              <i class="bx bx-dumbbell nutrition-icon"></i>
+              <h3 class="nutrition-title">High Protein</h3>
+              <p class="nutrition-desc">Contains all essential amino acids, making them a fantastic natural substitute
+                for meat diets.</p>
+            </div>
+            <div class="nutrition-card">
+              <i class="bx bx-plus-medical nutrition-icon"></i>
+              <h3 class="nutrition-title">Immune Booster</h3>
+              <p class="nutrition-desc">Abundant in beta-glucans which actively support and strengthen immune system
+                defense mechanisms.</p>
+            </div>
+            <div class="nutrition-card">
+              <i class="bx bx-heart-square nutrition-icon"></i>
+              <h3 class="nutrition-title">Cardio Health</h3>
+              <p class="nutrition-desc">Low in calories, fat-free, and contains compounds that help regulate healthy
+                cholesterol levels.</p>
+            </div>
+            <div class="nutrition-card">
+              <i class="bx bx-dna nutrition-icon"></i>
+              <h3 class="nutrition-title">Vitamins & Minerals</h3>
+              <p class="nutrition-desc">Rich in Vitamin D, B-complex (niacin, riboflavin), potassium, iron, and
+                antioxidant selenium.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harvest Calendar Section -->
+      <div class="harvest-calendar-section section-padding bg-light">
+        <div class="container">
+          <div class="grid-2 align-center">
+            <div class="calendar-content">
+              <span class="section-badge">Live Farm Updates</span>
+              <h2 class="section-title">Harvest Calendar & Batch Availability</h2>
+              <p class="section-text">We cultivate oyster mushrooms in scheduled cycles to ensure constant availability.
+                Check out our upcoming harvest calendar to secure the freshest batches for your kitchen or
+                establishment.</p>
+              <div class="harvest-timeline">
+                <div class="timeline-item active">
+                  <div class="timeline-bullet"></div>
+                  <div class="timeline-info">
+                    <span class="timeline-date">Today's Batch</span>
+                    <h4 class="timeline-title">Fresh Harvest - Fully Stocked</h4>
+                    <p class="timeline-desc">Freshly harvested this morning. Orders placed now will ship within 12-24
+                      hours.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-bullet"></div>
+                  <div class="timeline-info">
+                    <span class="timeline-date">In 3 Days</span>
+                    <h4 class="timeline-title">Batch B-47 Pinning Stage</h4>
+                    <p class="timeline-desc">Currently at growing pins. Pre-orders open for bulk deliveries and
+                      supermarkets.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-bullet"></div>
+                  <div class="timeline-info">
+                    <span class="timeline-date">In 7 Days</span>
+                    <h4 class="timeline-title">Batch B-48 Inoculation Cycle</h4>
+                    <p class="timeline-desc">Spawns incubating in sterile culture rooms. Fresh yields expected by next
+                      weekend.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-visual">
+              <div class="calendar-card">
+                <div class="calendar-card-header">
+                  <span class="month-title">June 2026</span>
+                  <span class="status-indicator live">Live Farm Tracking</span>
+                </div>
+                <div class="calendar-grid-days">
+                  <div class="day-label">M</div>
+                  <div class="day-label">T</div>
+                  <div class="day-label">W</div>
+                  <div class="day-label">T</div>
+                  <div class="day-label">F</div>
+                  <div class="day-label">S</div>
+                  <div class="day-label">S</div>
+                  <div class="day-num muted">25</div>
+                  <div class="day-num muted">26</div>
+                  <div class="day-num muted">27</div>
+                  <div class="day-num muted">28</div>
+                  <div class="day-num muted">29</div>
+                  <div class="day-num muted">30</div>
+                  <div class="day-num muted">31</div>
+                  <div class="day-num">1</div>
+                  <div class="day-num">2</div>
+                  <div class="day-num">3</div>
+                  <div class="day-num">4</div>
+                  <div class="day-num">5</div>
+                  <div class="day-num">6</div>
+                  <div class="day-num">7</div>
+                  <div class="day-num">8</div>
+                  <div class="day-num">9</div>
+                  <div class="day-num">10</div>
+                  <div class="day-num">11</div>
+                  <div class="day-num">12</div>
+                  <div class="day-num">13</div>
+                  <div class="day-num">14</div>
+                  <div class="day-num">15</div>
+                  <div class="day-num">16</div>
+                  <div class="day-num">17</div>
+                  <div class="day-num">18</div>
+                  <div class="day-num">19</div>
+                  <div class="day-num">20</div>
+                  <div class="day-num harvest-day today" title="Today's Harvest Cycle">21<span>•</span></div>
+                  <div class="day-num">22</div>
+                  <div class="day-num">23</div>
+                  <div class="day-num harvest-day" title="Batch B-47 Harvest">24<span>•</span></div>
+                  <div class="day-num">25</div>
+                  <div class="day-num">26</div>
+                  <div class="day-num">27</div>
+                  <div class="day-num harvest-day" title="Batch B-48 Harvest">28<span>•</span></div>
+                  <div class="day-num">29</div>
+                  <div class="day-num">30</div>
+                </div>
+                <div class="calendar-legend">
+                  <span class="legend-item"><span class="dot green"></span> Today's Harvest</span>
+                  <span class="legend-item"><span class="dot light-green"></span> Upcoming Harvests</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Farm Gallery Section -->
+      <div class="farm-gallery-section section-padding">
+        <div class="container">
+          <div class="section-header-center">
+            <span class="section-badge">Inside NK Farm</span>
+            <h2 class="section-title">Our Cultivation Gallery</h2>
+            <p class="section-subtitle">Take a virtual tour of our clean and hygienic cultivation setups, where high
+              standards are maintained.</p>
+          </div>
+          <div class="gallery-grid">
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/farm_gallery.png"
+              data-caption="Organic Substrate Cultivation Room">
+              <img src="images/farm_gallery.png" alt="Hygienic Organic Spawning Bags" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon"><i class="bx bx-zoom-in"></i></span>
+                <span class="gallery-caption">Cultivation Room</span>
+              </div>
+            </div>
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/oyster_hero.png"
+              data-caption="Freshly Pinning Oyster Clusters">
+              <img src="images/oyster_hero.png" alt="Oyster Mushroom Pinning Stage" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon"><i class="bx bx-zoom-in"></i></span>
+                <span class="gallery-caption">Pinning Stage</span>
+              </div>
+            </div>
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/grow_kit.png"
+              data-caption="At-home DIY Cultivation Grow Boxes">
+              <img src="images/grow_kit.png" alt="NK Mushrooms Grow Box Kit" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon"><i class="bx bx-zoom-in"></i></span>
+                <span class="gallery-caption">DIY Grow Kits</span>
+              </div>
+            </div>
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/mushroom_pack.png"
+              data-caption="Hygienically Packed Oyster Mushrooms Ready for Shipping">
+              <img src="images/mushroom_pack.png" alt="Eco Packaging Bags" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon"><i class="bx bx-zoom-in"></i></span>
+                <span class="gallery-caption">Retail Ready Packaging</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section section-padding bg-light">
+        <div class="container">
+          <div class="section-header-center">
+            <span class="section-badge">Got Questions?</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find fast answers to common questions about oyster mushrooms, delivery zones,
+              and grow kits.</p>
+          </div>
+          <div class="faq-accordion-wrapper">
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>How long do fresh oyster mushrooms stay fresh?</span>
+                <i class="bx bx-chevron-down faq-arrow"></i>
+              </button>
+              <div class="faq-answer">
+                <p>When stored in a paper bag inside the refrigerator's crisper drawer, fresh oyster mushrooms keep well
+                  for 5 to 7 days. Avoid storing them in airtight plastic bags, as moisture retention can cause them to
+                  spoil quickly.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Where do you deliver in Tamil Nadu, and what are the charges?</span>
+                <i class="bx bx-chevron-down faq-arrow"></i>
+              </button>
+              <div class="faq-answer">
+                <p>We deliver to all major districts in Tamil Nadu. Charges are calculated based on your zone: Local
+                  (Coimbatore/Tiruppur) is ₹30, Central/Nearby (e.g. Erode, Salem, Madurai) is ₹50, and Rest of TN
+                  (Chennai, Trichy, Kanyakumari, etc.) is ₹80. Free shipping is automatically applied on orders above
+                  ₹600.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Are the DIY Grow Kits easy for beginners to cultivate?</span>
+                <i class="bx bx-chevron-down faq-arrow"></i>
+              </button>
+              <div class="faq-answer">
+                <p>Yes, absolutely! Our DIY Mushroom Grow Kits are fully colonized and ready to grow. You just need to
+                  spray water twice a day. Detailed instructions and a mini spray bottle are included in the box. You
+                  will see harvest-ready mushrooms in about 10-14 days.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>What payment methods do you support?</span>
+                <i class="bx bx-chevron-down faq-arrow"></i>
+              </button>
+              <div class="faq-answer">
+                <p>We support secure Online Payments via UPI QR code (GPay, PhonePe, Paytm). After scanning and making
+                  the payment, you will be redirected to WhatsApp to share the order receipt for quick dispatch
+                  confirmation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Section -->
+      <div class="testimonials-section section-padding">
+        <div class="container">
+          <div class="section-header-center">
+            <span class="section-badge">Client Reviews</span>
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real experiences shared by home cooks, organic food enthusiasts, and restaurant
+              chefs.</p>
+          </div>
+          <div class="testimonials-slider-container">
+            <div class="testimonials-slider" id="testimonials-slider">
+              <!-- Slides will be rendered dynamically -->
+            </div>
+            <div class="slider-controls">
+              <button class="slider-btn prev-slide" id="prev-testi-btn" aria-label="Previous Slide"><i
+                  class="bx bx-chevron-left"></i></button>
+              <div class="slider-dots" id="slider-dots-container"></div>
+              <button class="slider-btn next-slide" id="next-testi-btn" aria-label="Next Slide"><i
+                  class="bx bx-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="cta-banner-section section-padding">
+        <div class="container">
+          <div class="cta-banner-card">
+            <div class="cta-banner-bg-graphics"></div>
+            <div class="cta-banner-content">
+              <h2 class="cta-banner-title">Order Fresh Oyster Mushrooms Today</h2>
+              <p class="cta-banner-subtitle">Experience restaurant-quality, chemical-free organic produce harvested
+                fresh on our farms and delivered right to your kitchen.</p>
+              <div class="cta-banner-buttons">
+                <a href="#/shop" class="btn btn-light-filled">Shop Fresh Harvest</a>
+                <a href="#/bulk" class="btn btn-outline-white">Bulk Commercial Orders</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT US VIEW -->
+    <section class="page-view" id="about-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">Who We Are</span>
+          <h1 class="page-title">About NK Mushrooms</h1>
+          <p class="page-subtitle">Pioneering clean, organic, and sustainable oyster mushroom cultivation in Tamil Nadu.
+          </p>
+        </div>
+
+        <div class="grid-2 align-center gap-large">
+          <div class="about-visual">
+            <img src="images/farm_gallery.png" alt="Cultivation tunnels at NK Farm" class="about-main-img">
+          </div>
+          <div class="about-text-content">
+            <h2 class="sub-section-title">Our Story</h2>
+            <p class="about-p">NK Mushrooms was founded in the agricultural heartland of Tamil Nadu with a vision to
+              make high-protein, organic oyster mushrooms a daily household staple. Seeing a lack of reliable,
+              farm-fresh sources of chemical-free mushrooms, we established a climate-controlled greenhouse project
+              designed to deliver fresh harvests within 24 hours of cutting.</p>
+            <p class="about-p">Today, we supply households, boutique grocers, hotels, and organic food restaurants
+              across Tamil Nadu. We pride ourselves on transparent practices, community empowerment, and zero-waste
+              farming systems, where spent substrate blocks are recycled into organic nutrient compost for local
+              vegetable farms.</p>
+          </div>
+        </div>
+
+        <div class="grid-2 align-center gap-large reverse-mobile margin-top-large">
+          <div class="about-text-content">
+            <h2 class="sub-section-title">Our Growing Process</h2>
+            <p class="about-p">Quality starts at the roots. We use organic paddy straw, pasteurized via steam rather
+              than chemicals, to prepare our growth bags. The bags are inoculated with premium, high-yield oyster
+              mushroom spawn in sterile laboratory hoods.</p>
+            <p class="about-p">The bags are then placed in dark incubation chambers for colonizing, followed by hanging
+              in climate-controlled production chambers where temperature, humidity, and ventilation are adjusted
+              meticulously to simulate autumn mountain mists. This prompts the mushrooms to grow in lush, thick, healthy
+              clusters.</p>
+          </div>
+          <div class="about-visual">
+            <img src="images/oyster_hero.png" alt="Oyster mushroom cluster ready to harvest" class="about-main-img">
+          </div>
+        </div>
+
+        <!-- Vision & Values -->
+        <div class="values-grid margin-top-large">
+          <div class="value-card">
+            <span class="value-icon"><i class="bx bx-target-lock"></i></span>
+            <h3 class="value-title">Our Mission</h3>
+            <p class="value-desc">To make fresh, highly-nutritious, pesticide-free mushrooms accessible across all of
+              Tamil Nadu, promoting better health through clean agriculture.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-icon"><i class="bx bx-bulb"></i></span>
+            <h3 class="value-title">Our Vision</h3>
+            <p class="value-desc">To become Tamil Nadu’s leading sustainable indoor agriculture brand, inspiring healthy
+              lifestyles and ecological farming solutions.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-icon"><i class="bx bx-check-shield"></i></span>
+            <h3 class="value-title">Quality Standards</h3>
+            <p class="value-desc">Zero chemical sprays, double-filtered water misting, clean-room spawning environment,
+              and daily testing to maintain grade-A freshness.</p>
+          </div>
+        </div>
+
+        <!-- Farm Gallery (Re-used for About page) -->
+        <div class="farm-gallery-wrapper margin-top-large">
+          <h2 class="sub-section-title center-text">Farm Facilities</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/farm_gallery.png"
+              data-caption="Mushroom Spawn Incubation Rooms">
+              <img src="images/farm_gallery.png" alt="Spawn incubation room" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Incubation Room</span>
+              </div>
+            </div>
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/oyster_hero.png"
+              data-caption="Harvest Ready Clean Clusters">
+              <img src="images/oyster_hero.png" alt="Harvest cluster" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Harvest Chamber</span>
+              </div>
+            </div>
+            <div class="gallery-item-wrapper lightbox-trigger" data-image="images/grow_kit.png"
+              data-caption="Premium Quality DIY Grow Boxes ready for delivery">
+              <img src="images/grow_kit.png" alt="Grow boxes" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-caption">Packaging Unit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section margin-top-large">
+          <h2 class="sub-section-title center-text">Our Farm Leadership</h2>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-avatar-wrapper">
+                <img src="images/founder.jpg" alt="Mr. K. Nithish Kumar" class="team-avatar-img">
+              </div>
+              <h3 class="team-member-name">Mr. K. Nithish Kumar</h3>
+              <p class="team-member-role">Founder & Agricultural Director</p>
+              <p class="team-member-bio">Dedicated to implementing sustainable indoor agricultural practices and
+                ensuring harvest quality control.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SHOP VIEW -->
+    <section class="page-view" id="shop-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">NK Mushrooms Catalog</span>
+          <h1 class="page-title">Shop Our Fresh Batches</h1>
+          <p class="page-subtitle">Hand-picked fresh oyster packs, DIY growing boxes, and bulk commercial orders.</p>
+        </div>
+
+        <!-- Shop Filters & Search Bar -->
+        <div class="shop-controls-bar">
+          <div class="search-input-wrapper">
+            <i class="bx bx-search search-icon"></i>
+            <input type="text" placeholder="Search products..." id="shop-search-input" class="search-input">
+            <button class="clear-search-btn" id="clear-search-btn"><i class="bx bx-x"></i></button>
+          </div>
+          <div class="filters-and-sort">
+            <div class="category-tabs" id="category-filter-tabs">
+              <button class="filter-tab active" data-category="all">All Items</button>
+              <button class="filter-tab" data-category="fresh">Fresh Mushrooms</button>
+              <button class="filter-tab" data-category="kits">Grow Kits</button>
+              <button class="filter-tab" data-category="bulk">Bulk Orders</button>
+            </div>
+            <div class="sort-dropdown-wrapper">
+              <label for="shop-sort" class="sr-only">Sort by</label>
+              <select id="shop-sort" class="sort-select">
+                <option value="default">Default Sort</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filters Display -->
+        <div class="active-filters-info" id="active-filters-info">
+          <span class="active-filters-text">Showing all items</span>
+        </div>
+
+        <!-- Shop Grid -->
+        <div class="shop-products-grid" id="shop-products-grid">
+          <!-- Dynamic products inserted here -->
+        </div>
+
+        <!-- No Products Found Message -->
+        <div class="no-products-found" id="no-products-found">
+          <i class="bx bx-info-circle search-fail-icon"></i>
+          <h3>No products match your criteria</h3>
+          <p>Try resetting the search terms or category filters.</p>
+          <button class="btn btn-primary" id="reset-filters-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCT DETAILS VIEW -->
+    <section class="page-view" id="product-view">
+      <div class="container section-padding" id="product-details-container">
+        <!-- Dynamic content injected by app.js -->
+      </div>
+    </section>
+
+    <!-- 5. RECIPES VIEW -->
+    <section class="page-view" id="recipes-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">Culinary Ideas</span>
+          <h1 class="page-title">Mushroom Recipe Kitchen</h1>
+          <p class="page-subtitle">Learn to cook delicious, healthy South Indian and continental dishes with fresh
+            oyster mushrooms.</p>
+        </div>
+
+        <!-- Recipes Grid -->
+        <div class="recipes-grid" id="recipes-grid">
+          <!-- Dynamic recipes injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT VIEW -->
+    <section class="page-view" id="contact-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">Reach Out</span>
+          <h1 class="page-title">Contact NK Mushrooms</h1>
+          <p class="page-subtitle">Have questions about deliveries, bulk pricing, or cultivation? Drop us a line.</p>
+        </div>
+
+        <div class="grid-2 gap-large align-stretch">
+          <!-- Contact Details Column -->
+          <div class="contact-info-panel">
+            <h2 class="sub-section-title">Get in Touch</h2>
+            <p class="contact-desc-text">Our farm is located in Gingee (Villupuram District) and we distribute across
+              Tamil Nadu. Send us a message or contact our team directly via WhatsApp for quicker order handling.</p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="contact-item-icon"><i class="bx bx-map"></i></span>
+                <div class="contact-item-text">
+                  <h4>Farm Location</h4>
+                  <p>NK Mushroom Farm, Gingee, Villupuram District, Tamil Nadu - 604202</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-item-icon"><i class="bx bx-phone"></i></span>
+                <div class="contact-item-text">
+                  <h4>Phone Number</h4>
+                  <p>+91 87789 33656</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-item-icon"><i class="bx bx-envelope"></i></span>
+                <div class="contact-item-text">
+                  <h4>Email Support</h4>
+                  <p>jneelan91@gmail.com </p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-item-icon"><i class="bx bx-time"></i></span>
+                <div class="contact-item-text">
+                  <h4>Business Hours</h4>
+                  <p>Daily: 07:00 AM - 07:00 PM (IST)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp Direct CTA -->
+            <div class="contact-whatsapp-card">
+              <i class="bx bxl-whatsapp contact-wa-card-icon"></i>
+              <div class="contact-wa-card-body">
+                <h4>Prefer WhatsApp?</h4>
+                <p>Chat directly with our farm team. Place orders, ask growing queries, or request delivery updates
+                  instantly.</p>
+                <a href="https://wa.me/918778933656?text=Hello%20NK%20Mushrooms,%20I'd%20like%20to%20inquire%20about%20your%20products."
+                  target="_blank" class="btn btn-whatsapp-filled">Chat Now on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-panel">
+            <h2 class="sub-section-title">Send a Message</h2>
+            <form id="contact-form-element" class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Full Name <span class="required">*</span></label>
+                  <input type="text" id="contact-name" class="form-control" required placeholder="Mr. K. Nithish Kumar">
+                </div>
+                <div class="form-group">
+                  <label for="contact-phone">Phone Number <span class="required">*</span></label>
+                  <input type="tel" id="contact-phone" class="form-control" required placeholder="8778933656">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address <span class="required">*</span></label>
+                <input type="email" id="contact-email" class="form-control" required placeholder="nithish@example.com">
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Your Message <span class="required">*</span></label>
+                <textarea id="contact-message" class="form-control text-area" rows="6" required
+                  placeholder="Let us know what you are looking for (e.g. details on delivery schedules, bulk quotes)..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+
+            <div class="contact-form-success" id="contact-form-success-alert">
+              <i class="bx bx-check-circle success-big-icon"></i>
+              <h3>Message Sent Successfully!</h3>
+              <p>Thank you for reaching out to NK Mushrooms. Our team will get back to you within 2-4 business hours.
+              </p>
+              <button class="btn btn-secondary btn-sm" id="reset-contact-form-btn">Send Another Message</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded/Interactive Farm Map Section -->
+        <div class="contact-map-wrapper margin-top-large">
+          <h3 class="sub-section-title center-text">Our Farm Map</h3>
+          <div class="mock-map-container" id="mock-map">
+            <!-- Simulated Premium Google Maps with overlay indicators -->
+            <div class="map-graphic-bg">
+              <!-- Beautiful SVG representation of road and farm layout -->
+              <svg viewBox="0 0 1000 400" class="map-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid background -->
+                <defs>
+                  <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#map-grid)" />
+
+                <!-- River -->
+                <path d="M -50 250 C 300 240, 450 350, 1050 340" fill="none" stroke="#B3E5FC" stroke-width="40"
+                  stroke-linecap="round" opacity="0.6" />
+                <text x="320" y="290" fill="#0288D1" font-size="12" font-style="italic">Noyyal River Branch</text>
+
+                <!-- Main Highways -->
+                <path d="M 100 -50 L 100 450" fill="none" stroke="#CBD5E1" stroke-width="32" />
+                <path d="M 96 -50 L 96 450" fill="none" stroke="#F1F5F9" stroke-width="30" />
+                <path d="M 100 -50 L 100 450" fill="none" stroke="#64748B" stroke-dasharray="10, 10" stroke-width="2" />
+
+                <path d="M -50 150 L 1050 150" fill="none" stroke="#CBD5E1" stroke-width="24" />
+                <path d="M -50 148 L 1050 148" fill="none" stroke="#F1F5F9" stroke-width="22" />
+                <path d="M -50 150 L 1050 150" fill="none" stroke="#64748B" stroke-dasharray="8, 8"
+                  stroke-width="2.5" />
+
+                <!-- Local Road to Farm -->
+                <path d="M 100 150 C 300 150, 450 100, 500 50 L 500 -20" fill="none" stroke="#E2E8F0" stroke-width="16"
+                  stroke-linecap="round" />
+                <path d="M 500 50 L 700 50 C 780 50, 800 120, 800 200" fill="none" stroke="#E2E8F0" stroke-width="14"
+                  stroke-linecap="round" />
+
+                <!-- Farm Area -->
+                <rect x="740" y="160" width="120" height="100" rx="10" fill="#E8F5E9" stroke="#81C784"
+                  stroke-width="2" />
+                <text x="800" y="210" fill="#2E7D32" font-weight="bold" font-size="14" text-anchor="middle">NK
+                  MUSHROOMS</text>
+                <text x="800" y="230" fill="#2E7D32" font-size="11" text-anchor="middle">Main Facility</text>
+
+                <!-- Nearby Landmark -->
+                <circle cx="100" cy="150" r="16" fill="#F87171" opacity="0.3" />
+                <circle cx="100" cy="150" r="6" fill="#EF4444" />
+                <text x="125" y="155" fill="#1E293B" font-size="11" font-weight="bold">Avinashi Road Jn.</text>
+
+                <circle cx="500" cy="50" r="6" fill="#3B82F6" />
+                <text x="515" y="55" fill="#1E293B" font-size="10">Local Agro Nursery</text>
+
+                <!-- Pin on the Farm -->
+                <g class="map-pin-pulse">
+                  <circle cx="800" cy="180" r="20" fill="#4CAF50" opacity="0.4">
+                    <animate attributeName="r" values="10;25;10" dur="2s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="800" cy="180" r="6" fill="#1E4620" />
+                </g>
+              </svg>
+            </div>
+            <div class="map-overlay-card">
+              <div class="map-card-icon"><i class="bx bxs-map-pin"></i></div>
+              <div class="map-card-text">
+                <h5>NK Mushrooms Farm</h5>
+                <p>Gingee, Villupuram District, TN</p>
+                <a href="https://www.google.com/maps/place/12.162035,79.599797/data=!4m6!3m5!1s0!7e2!8m2!3d12.1620352!4d79.59979659999999!17m2!4m1!1e3!18m1!1e1?entry=gps&coh=192189&g_ep=CAESBjI2LjkuNhgAIPrsDSqLASw5NDI2NzcyNyw5NDI5MjE5NSw5NDI5OTUzMiwxMDA3OTY0OTgsMTAwNzk3NzYxLDEwMDc5NTYyNSwxMDA3OTQ1MDgsOTQyODA1NzYsOTQyMDczOTQsOTQyMDc1MDYsOTQyMDg1MDYsOTQyMTg2NTMsOTQyMjk4MzksOTQyNzUxNjgsOTQyNzk2MTlCAklO&skid=895492ba-6782-496d-900f-c4183e9791e0&g_st=aw"
+                  target="_blank" class="map-directions-link">Get Directions <i
+                    class="bx bx-right-top-arrow-circle"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BULK ORDERS VIEW -->
+    <section class="page-view" id="bulk-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">Wholesale & Resellers</span>
+          <h1 class="page-title">Commercial & Bulk Orders</h1>
+          <p class="page-subtitle">Tailored supplies and discounted pricing for hotels, supermarkets, restaurants, and
+            organic resellers.</p>
+        </div>
+
+        <div class="grid-2 align-center gap-large">
+          <div class="bulk-benefits-text">
+            <h2 class="sub-section-title">Commercial Partnerships</h2>
+            <p class="bulk-desc">Are you a restaurant looking for steady daily deliveries, or a supermarket manager
+              stocking chemical-free produce? We offer customized commercial pricing plans, prioritized shipping
+              logistics, and batch reservation programs.</p>
+
+            <div class="bulk-bullet-points">
+              <div class="bulk-bullet">
+                <i class="bx bx-badge-check"></i>
+                <div>
+                  <h4>Tiered Price Discounts</h4>
+                  <p>Significant pricing reductions for orders exceeding 5kg, 10kg, and 50kg per week.</p>
+                </div>
+              </div>
+              <div class="bulk-bullet">
+                <i class="bx bx-repost"></i>
+                <div>
+                  <h4>Scheduled Subscriptions</h4>
+                  <p>Setup weekly or alternate-day harvest deliveries so your kitchen never runs out of stock.</p>
+                </div>
+              </div>
+              <div class="bulk-bullet">
+                <i class="bx bx-cool"></i>
+                <div>
+                  <h4>Cold-Chain Logistical Priority</h4>
+                  <p>Packed in specialized temperature-moderated commercial crates to ensure absolute crisp freshness on
+                    arrival.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Order Inquiry Form -->
+          <div class="bulk-form-wrapper">
+            <h2 class="sub-section-title">Request Bulk Quotation</h2>
+            <form id="bulk-inquiry-form" class="bulk-form">
+              <div class="form-group">
+                <label for="bulk-business">Business / Organization Name <span class="required">*</span></label>
+                <input type="text" id="bulk-business" class="form-control" required
+                  placeholder="E.g., Annapoorna Hotel / Organic Bazaar">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bulk-name">Contact Person Name <span class="required">*</span></label>
+                  <input type="text" id="bulk-name" class="form-control" required placeholder="Mr. K. Nithish Kumar">
+                </div>
+                <div class="form-group">
+                  <label for="bulk-phone">WhatsApp Number <span class="required">*</span></label>
+                  <input type="tel" id="bulk-phone" class="form-control" required placeholder="8778933656">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bulk-qty">Est. Quantity Required (kg/week) <span class="required">*</span></label>
+                  <select id="bulk-qty" class="form-control">
+                    <option value="5-10kg">5 kg to 10 kg</option>
+                    <option value="10-20kg">10 kg to 20 kg</option>
+                    <option value="20-50kg">20 kg to 50 kg</option>
+                    <option value="50kg+">More than 50 kg</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bulk-frequency">Delivery Frequency <span class="required">*</span></label>
+                  <select id="bulk-frequency" class="form-control">
+                    <option value="one-time">One-time Order</option>
+                    <option value="daily">Daily Deliveries</option>
+                    <option value="alternate-days">Alternate Days</option>
+                    <option value="weekly">Weekly Deliveries</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="bulk-notes">Specific Requirements / Message</label>
+                <textarea id="bulk-notes" class="form-control text-area" rows="4"
+                  placeholder="E.g., require specific weight packets, delivery by 8:00 AM, organic certificate..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Submit Bulk Inquiry</button>
+            </form>
+
+            <div class="bulk-form-success" id="bulk-success-alert">
+              <i class="bx bx-check-shield success-big-icon"></i>
+              <h3>Inquiry Received!</h3>
+              <p>Thank you for your commercial request. One of our farm sales representatives will call you on WhatsApp
+                within 1 hour with custom wholesale price quotes.</p>
+              <button class="btn btn-secondary btn-sm" id="reset-bulk-form-btn">New Bulk Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CART & CHECKOUT VIEW -->
+    <section class="page-view" id="cart-view">
+      <div class="container section-padding">
+        <div class="page-header">
+          <span class="section-badge">Your Basket</span>
+          <h1 class="page-title">Shopping Cart</h1>
+          <p class="page-subtitle">Review items, calculate shipping, apply coupon, and place order.</p>
+        </div>
+
+        <div class="cart-page-layout" id="cart-page-layout">
+          <!-- Left side: Cart items list -->
+          <div class="cart-items-column" id="cart-page-items">
+            <!-- Dynamic Cart Items injected here -->
+          </div>
+
+          <!-- Right side: Summary & Checkout Forms -->
+          <div class="cart-summary-column" id="cart-page-summary-panel">
+            <div class="summary-card">
+              <h3 class="summary-card-title">Order Summary</h3>
+
+              <!-- Coupon Code Section -->
+              <div class="coupon-section">
+                <label for="coupon-input" class="sr-only">Coupon Code</label>
+                <div class="coupon-input-row">
+                  <input type="text" id="coupon-input" placeholder="Enter coupon code (e.g. MUSHLOVE)"
+                    class="form-control coupon-input">
+                  <button class="btn btn-secondary btn-sm" id="apply-coupon-btn">Apply</button>
+                </div>
+                <div class="coupon-feedback" id="coupon-feedback"></div>
+              </div>
+
+              <!-- Order Calculations list -->
+              <div class="summary-totals-list">
+                <div class="summary-row">
+                  <span>Cart Subtotal</span>
+                  <span id="summary-subtotal">₹0.00</span>
+                </div>
+                <div class="summary-row" id="summary-discount-row">
+                  <span>Coupon Discount</span>
+                  <span id="summary-discount">-₹0.00</span>
+                </div>
+
+                <!-- District / Delivery Calculations -->
+                <div class="summary-delivery-zone-box">
+                  <label for="delivery-district">Select Delivery District (TN) <span class="required">*</span></label>
+                  <select id="delivery-district" class="form-control delivery-select">
+                    <option value="" disabled selected>Choose Tamil Nadu District...</option>
+                    <optgroup label="Local Zone (₹30, Free above ₹600)">
+                      <option value="villupuram">Villupuram</option>
+                      <option value="pondicherry">Pondicherry</option>
+                    </optgroup>
+                    <optgroup label="Central Zone (₹50, Free above ₹600)">
+                      <option value="chennai">Chennai</option>
+                      <option value="cuddalore">Cuddalore</option>
+                      <option value="vellore">Vellore</option>
+                      <option value="trichy">Trichy</option>
+                    </optgroup>
+                    <optgroup label="Outer Zone (₹80, Free above ₹600)">
+                      <option value="coimbatore">Coimbatore</option>
+                      <option value="madurai">Madurai</option>
+                      <option value="salem">Salem</option>
+                      <option value="tirunelveli">Tirunelveli</option>
+                      <option value="kanyakumari">Kanyakumari</option>
+                    </optgroup>
+                  </select>
+                  <div class="delivery-details-hint" id="delivery-details-hint">
+                    Select a district to compute delivery rates.
+                  </div>
+                </div>
+
+                <div class="summary-row">
+                  <span>Delivery Charges</span>
+                  <span id="summary-delivery">₹0.00</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-row grand-total-row">
+                  <span>Grand Total</span>
+                  <span id="summary-grand-total">₹0.00</span>
+                </div>
+              </div>
+
+              <!-- Shipping Info Form -->
+              <div class="checkout-shipping-form-section">
+                <h4 class="checkout-form-heading">Shipping & Delivery Details</h4>
+                <form id="checkout-form" class="checkout-form">
+                  <div class="form-group">
+                    <label for="shipping-name">Contact Person Name <span class="required">*</span></label>
+                    <input type="text" id="shipping-name" class="form-control" required
+                      placeholder="E.g., K. Nithish Kumar">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="shipping-phone">Phone / WhatsApp Number <span class="required">*</span></label>
+                      <input type="tel" id="shipping-phone" class="form-control" required placeholder="8778933656">
+                    </div>
+                    <div class="form-group">
+                      <label for="shipping-email">Email Address <span class="required">*</span></label>
+                      <input type="email" id="shipping-email" class="form-control" required
+                        placeholder="nithish@example.com">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="shipping-address">Delivery Address <span class="required">*</span></label>
+                    <textarea id="shipping-address" class="form-control text-area" rows="3" required
+                      placeholder="Door No, Street Name, Landmark..."></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="shipping-pincode">Pincode <span class="required">*</span></label>
+                      <input type="text" id="shipping-pincode" class="form-control" required placeholder="641001">
+                    </div>
+                    <div class="form-group">
+                      <label for="shipping-payment">Payment Method <span class="required">*</span></label>
+                      <select id="shipping-payment" class="form-control" required>
+                        <option value="razorpay" selected>Online Payment (UPI QR)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block checkout-submit-btn"
+                    id="place-order-submit-btn">
+                    <i class="bx bx-qr-scan"></i> Proceed to Pay via UPI QR
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-cart-page-container" id="empty-cart-page-container">
+          <i class="bx bx-cart-alt empty-cart-big-icon"></i>
+          <h2>Your Shopping Cart is Empty</h2>
+          <p>You haven't added any fresh organic packs or grow kits to your basket yet.</p>
+          <a href="#/shop" class="btn btn-primary">Go to Shop Page</a>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- 10. ADMIN DASHBOARD VIEW -->
+    <section class="page-view" id="admin-view">
+      <div class="container section-padding">
+        <div class="admin-dashboard-header">
+          <div class="admin-title-area">
+            <span class="admin-badge">Management Panel</span>
+            <h1 class="page-title">NK Farm Admin Dashboard</h1>
+          </div>
+          <div class="admin-actions-area">
+            <button class="btn btn-secondary btn-sm" id="admin-reset-demo-btn"><i class="bx bx-refresh"></i> Reset Demo
+              Data</button>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon red-bg"><i class="bx bx-rupee"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Total Sales Revenue</span>
+              <h3 class="stat-card-value" id="admin-stat-revenue">₹0.00</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green-bg"><i class="bx bx-receipt"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Orders Placed</span>
+              <h3 class="stat-card-value" id="admin-stat-orders">0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon blue-bg"><i class="bx bx-package"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Items Sold</span>
+              <h3 class="stat-card-value" id="admin-stat-items">0</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon yellow-bg"><i class="bx bx-group"></i></div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Newsletter Members</span>
+              <h3 class="stat-card-value" id="admin-stat-newsletters">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Grid -->
+        <div class="admin-analytics-row margin-top-large">
+          <!-- Simple CSS SVG Chart Card -->
+          <div class="admin-chart-card">
+            <h3 class="admin-card-title">Weekly Sales Analytics</h3>
+            <div class="chart-container" id="admin-chart-container">
+              <!-- Inline SVG Chart will be rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Quick Inventory Stock Controller -->
+          <div class="admin-quick-add-card">
+            <h3 class="admin-card-title">Add New Farm Product</h3>
+            <form id="admin-add-product-form" class="admin-quick-form">
+              <div class="form-group">
+                <label for="admin-p-name">Product Name *</label>
+                <input type="text" id="admin-p-name" class="form-control form-control-sm" required
+                  placeholder="E.g., Fresh Pink Oyster Pack">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="admin-p-weight">Weight (g/kg) *</label>
+                  <input type="text" id="admin-p-weight" class="form-control form-control-sm" required
+                    placeholder="E.g. 250g / 1 Unit">
+                </div>
+                <div class="form-group">
+                  <label for="admin-p-price">Price (₹) *</label>
+                  <input type="number" id="admin-p-price" class="form-control form-control-sm" required
+                    placeholder="120">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="admin-p-category">Category *</label>
+                  <select id="admin-p-category" class="form-control form-control-sm" required>
+                    <option value="fresh">Fresh Mushrooms</option>
+                    <option value="kits">Mushroom Grow Kits</option>
+                    <option value="bulk">Bulk Orders</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="admin-p-image">Product Image *</label>
+                  <select id="admin-p-image" class="form-control form-control-sm" required>
+                    <option value="images/mushroom_pack.png">Oyster pack (brown tray)</option>
+                    <option value="images/oyster_hero.png">Oyster cluster (grow bag)</option>
+                    <option value="images/grow_kit.png">Cardboard Grow Kit Box</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm btn-block">Add Product to Catalog</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Management Tabs Section -->
+        <div class="admin-tabs-section margin-top-large">
+          <div class="admin-tabs-header">
+            <button class="admin-tab-btn active" data-tab="orders">Manage Orders (<span
+                id="admin-orders-count">0</span>)</button>
+            <button class="admin-tab-btn" data-tab="products">Manage Inventory (<span
+                id="admin-products-count">0</span>)</button>
+            <button class="admin-tab-btn" data-tab="subscribers">Newsletter Contacts (<span
+                id="admin-subscribers-count">0</span>)</button>
+          </div>
+
+          <!-- Orders Tab Content -->
+          <div class="admin-tab-content active" id="admin-tab-orders">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>District</th>
+                    <th>Grand Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inventory Tab Content -->
+          <div class="admin-tab-content" id="admin-tab-products">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Weight</th>
+                    <th>Price</th>
+                    <th>Inventory Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subscribers Tab Content -->
+          <div class="admin-tab-content" id="admin-tab-subscribers">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>E-mail Address</th>
+                    <th>Subscription Date</th>
+                    <th>Source Page</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-subscribers-tbody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-footer">
+    <div class="footer-container container">
+      <div class="footer-col brand-col">
+        <a href="#/" class="footer-logo">
+          <img src="images/nk_logo.png" alt="NK Mushrooms Logo" class="brand-logo-img footer-logo-img">
+        </a>
+        <p class="footer-brand-desc">Farm-fresh, chemical-free organic oyster mushrooms, grown under climate-monitored
+          conditions and shipped daily across Tamil Nadu.</p>
+        <div class="footer-social-links">
+          <a href="#" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
+          <a href="https://wa.me/918778933656" target="_blank" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#/">Home Page</a></li>
+          <li><a href="#/shop">Shop Products</a></li>
+          <li><a href="#/recipes">Recipes Kitchen</a></li>
+          <li><a href="#/about">About Our Farm</a></li>
+          <li><a href="#/contact">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Business Links</h4>
+        <ul class="footer-links">
+          <li><a href="#/bulk">Bulk & Commercial Orders</a></li>
+          <li><a href="#/admin">Admin Dashboard Login</a></li>
+          <li><a href="#/shop">DIY Grow Kits</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact Details</h4>
+        <p class="footer-contact-info"><i class="bx bx-map-pin"></i> Gingee, Villupuram, Tamil Nadu, India</p>
+        <p class="footer-contact-info"><i class="bx bx-phone"></i> +91 87789 33656</p>
+        <p class="footer-contact-info"><i class="bx bx-envelope"></i> hello@nkmushrooms.com</p>
+        <p class="footer-contact-info"><i class="bx bx-time"></i> Daily: 7:00 AM - 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <p class="copyright-text">&copy; 2026 NK Mushrooms. All rights reserved. Designed for sustainable agricultural
+        impact.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Chat Widget Button -->
+  <div class="wa-floating-widget" id="wa-floating-widget">
+    <button class="wa-widget-btn" id="wa-widget-btn" aria-label="WhatsApp Support">
+      <i class="bx bxl-whatsapp"></i>
+      <span class="wa-notification-ping"></span>
+    </button>
+    <div class="wa-chat-window" id="wa-chat-window">
+      <div class="wa-chat-header">
+        <div class="wa-agent-avatar">
+          <i class="bx bx-leaf"></i>
+        </div>
+        <div class="wa-agent-info">
+          <h5>NK Mushrooms Support</h5>
+          <span>Online • Typically responds in minutes</span>
+        </div>
+        <button class="wa-close-btn" id="wa-chat-close-btn"><i class="bx bx-x"></i></button>
+      </div>
+      <div class="wa-chat-body">
+        <div class="wa-chat-message wa-incoming">
+          <p>Vanakkam! 🙏 Welcome to NK Mushrooms. How can we help you with fresh oyster mushrooms or grow kits today?
+          </p>
+          <span class="wa-message-time">07:05 AM</span>
+        </div>
+      </div>
+      <div class="wa-chat-footer">
+        <a href="https://wa.me/918778933656?text=Hello%20NK%20Mushrooms,%20I'd%20like%20to%20order%20fresh%20mushrooms."
+          target="_blank" class="btn btn-whatsapp-filled btn-sm btn-block">
+          <i class="bx bxl-whatsapp"></i> Start Live Chat
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <button class="lightbox-close-btn" id="lightbox-close-btn"><i class="bx bx-x"></i></button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-image" class="lightbox-img">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Global Simulated Razorpay Modal -->
+  <div class="razorpay-modal-wrapper" id="razorpay-modal">
+    <div class="razorpay-card">
+      <div class="razorpay-header">
+        <div class="razorpay-merchant-logo">
+          <i class="bx bx-leaf"></i>
+        </div>
+        <div class="razorpay-merchant-info">
+          <h4>NK Mushrooms</h4>
+          <p class="rzp-desc">Checkout Payment • Secure Connection</p>
+        </div>
+        <button class="razorpay-close-btn" id="razorpay-close-btn"><i class="bx bx-x"></i></button>
+      </div>
+      <div class="razorpay-amount-banner">
+        <span>Amount Payable</span>
+        <h3 id="rzp-amount-display">₹0.00</h3>
+      </div>
+      <div class="razorpay-body">
+        <!-- UPI QR Content Only -->
+        <div class="rzp-tab-content active" id="rzp-content-upi">
+          <div class="upi-qr-wrapper">
+            <!-- Simulated QR code for scanning -->
+            <div class="simulated-qr-code">
+              <svg viewBox="0 0 200 200" width="140" height="140">
+                <!-- QR Code outline graphic -->
+                <rect x="10" y="10" width="40" height="40" fill="none" stroke="#212121" stroke-width="8" />
+                <rect x="22" y="22" width="16" height="16" fill="#212121" />
+                <rect x="150" y="10" width="40" height="40" fill="none" stroke="#212121" stroke-width="8" />
+                <rect x="162" y="22" width="16" height="16" fill="#212121" />
+                <rect x="10" y="150" width="40" height="40" fill="none" stroke="#212121" stroke-width="8" />
+                <rect x="22" y="162" width="16" height="16" fill="#212121" />
+                <!-- Random noise pixels -->
+                <rect x="70" y="20" width="15" height="15" fill="#212121" />
+                <rect x="110" y="30" width="20" height="10" fill="#212121" />
+                <rect x="90" y="70" width="30" height="30" fill="#212121" />
+                <rect x="150" y="90" width="15" height="25" fill="#212121" />
+                <rect x="20" y="90" width="25" height="15" fill="#212121" />
+                <rect x="70" y="140" width="40" height="15" fill="#212121" />
+                <rect x="140" y="140" width="30" height="30" fill="#212121" />
+              </svg>
+              <div class="qr-center-leaf"><i class="bx bx-leaf"></i></div>
+            </div>
+            <p class="qr-instruction">Scan this UPI QR code with GPay, PhonePe, or Paytm to complete transaction.</p>
+            <div class="upi-id-row">
+              <span class="upi-text">UPI ID: <strong>nkmushrooms@razorpay</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="razorpay-footer">
+        <button class="btn btn-success btn-block" id="rzp-pay-button">Simulate Payment Success</button>
+        <div class="secured-logo-line">
+          <i class="bx bx-shield-quarter"></i> Secured by Razorpay Gateway Simulator
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+
+</html>
