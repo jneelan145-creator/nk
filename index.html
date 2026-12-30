@@ -74,6 +74,20 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 #qrArea{display:none;text-align:center;margin-top:20px;border:2px dashed var(--mint);border-radius:16px;padding:22px}
 #qrArea img{width:240px;height:240px;object-fit:contain;margin:auto}
 .closebtn{float:right;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btnrow .buybtn{margin-top:0}
+.cartbtn2{background:#fff;color:var(--leaf);border:2px solid var(--leaf)}
+#cartFab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
+.sheet textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit;min-height:84px}
+.steps{display:flex;gap:8px;margin:12px 0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.steps span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:var(--bg);border:1px solid var(--border)}
+.steps span.on{background:var(--pale);color:var(--forest);border-color:var(--mint)}
+.err{color:#b00020;font-weight:700;margin-top:12px;display:none}
+.cartitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.qtybtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer}
+.bigbtn{display:block;width:100%;text-align:center;background:var(--leaf);color:#fff;border:0;font:inherit;font-weight:800;padding:14px;border-radius:12px;margin-top:18px;cursor:pointer}
+.bigbtn:disabled{opacity:.45;cursor:not-allowed}
+.backbtn{background:none;border:0;color:var(--leaf);font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
 .note{background:#fff3cd;border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:14px}
 @media(max-width:760px){.hero,.founder{grid-template-columns:1fr}}
 </style>
@@ -110,16 +124,16 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 
 <section id="products">
 <h2>Planned Products &amp; Prices</h2>
-<p class="sub">Indha prices launch-ku plan panna prices. Buy panni pre-order / interest confirm pannalaam. Launch innum aagala — payment pannina WhatsApp-la confirm pannanum.</p>
+<p class="sub">Indha prices launch-ku plan panna prices. <strong>Buy Now</strong> illa <strong>Add to Cart</strong> → address fill pannunga → address WhatsApp-la enakku varum → apram payment. Launch innum aagala, idhu pre-order dhaan.</p>
 <div class="grid">
-<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (250g Pack)</h3><p class="wt">250g Pack</p><p class="price">₹99</p><p>Fresh white oyster mushrooms — stir-fries, soups, everyday cooking-ku perfect.</p><button class="buybtn" onclick="openCheckout('Fresh Oyster Mushrooms (250g Pack)',99)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (500g Pack)</h3><p class="wt">500g Pack</p><p class="price">₹179</p><p>Mushroom-loving families-ku larger pack, nutrient-rich.</p><button class="buybtn" onclick="openCheckout('Fresh Oyster Mushrooms (500g Pack)',179)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (1kg Pack)</h3><p class="wt">1kg Pack</p><p class="price">₹299</p><p>Premium oyster mushroom clusters, ventilated cardboard box packing.</p><button class="buybtn" onclick="openCheckout('Fresh Oyster Mushrooms (1kg Pack)',299)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (2kg Pack)</h3><p class="wt">2kg Pack</p><p class="price">₹549</p><p>Large families, small restaurants, batch meal prep-ku ideal.</p><button class="buybtn" onclick="openCheckout('Fresh Oyster Mushrooms (2kg Pack)',549)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (3kg Pack)</h3><p class="wt">3kg Pack</p><p class="price">₹799</p><p>Small hotels, cloud kitchens, weekly family stocking-ku.</p><button class="buybtn" onclick="openCheckout('Fresh Oyster Mushrooms (3kg Pack)',799)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>DIY Oyster Mushroom Grow Kit</h3><p class="wt">1 Unit (Complete Box)</p><p class="price">₹280</p><p>Veetlaye oyster mushrooms valarkalam — spray bottle + instructions included.</p><button class="buybtn" onclick="openCheckout('DIY Oyster Mushroom Grow Kit',280)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Commercial Wholesaler Oyster Pack</h3><p class="wt">5kg Commercial Crate</p><p class="price">₹1,249</p><p>Supermarkets, restaurants, catering services-ku bulk pack.</p><button class="buybtn" onclick="openCheckout('Commercial Wholesaler Oyster Pack (5kg)',1249)">Buy / Pre-order</button></div>
-<div class="card"><span class="soon">Coming Soon</span><h3>Reseller Bulk Oyster Pack</h3><p class="wt">10kg Commercial Crate</p><p class="price">₹2,299</p><p>Distributors, vegetable stores, hotel chains-ku largest bulk pack.</p><button class="buybtn" onclick="openCheckout('Reseller Bulk Oyster Pack (10kg)',2299)">Buy / Pre-order</button></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (250g Pack)</h3><p class="wt">250g Pack</p><p class="price">₹99</p><p>Fresh white oyster mushrooms — stir-fries, soups, everyday cooking-ku perfect.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Fresh Oyster Mushrooms (250g Pack)',99)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Fresh Oyster Mushrooms (250g Pack)',99)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (500g Pack)</h3><p class="wt">500g Pack</p><p class="price">₹179</p><p>Mushroom-loving families-ku larger pack, nutrient-rich.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Fresh Oyster Mushrooms (500g Pack)',179)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Fresh Oyster Mushrooms (500g Pack)',179)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (1kg Pack)</h3><p class="wt">1kg Pack</p><p class="price">₹299</p><p>Premium oyster mushroom clusters, ventilated cardboard box packing.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Fresh Oyster Mushrooms (1kg Pack)',299)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Fresh Oyster Mushrooms (1kg Pack)',299)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (2kg Pack)</h3><p class="wt">2kg Pack</p><p class="price">₹549</p><p>Large families, small restaurants, batch meal prep-ku ideal.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Fresh Oyster Mushrooms (2kg Pack)',549)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Fresh Oyster Mushrooms (2kg Pack)',549)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Fresh Oyster Mushrooms (3kg Pack)</h3><p class="wt">3kg Pack</p><p class="price">₹799</p><p>Small hotels, cloud kitchens, weekly family stocking-ku.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Fresh Oyster Mushrooms (3kg Pack)',799)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Fresh Oyster Mushrooms (3kg Pack)',799)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>DIY Oyster Mushroom Grow Kit</h3><p class="wt">1 Unit (Complete Box)</p><p class="price">₹280</p><p>Veetlaye oyster mushrooms valarkalam — spray bottle + instructions included.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('DIY Oyster Mushroom Grow Kit',280)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('DIY Oyster Mushroom Grow Kit',280)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Commercial Wholesaler Oyster Pack</h3><p class="wt">5kg Commercial Crate</p><p class="price">₹1,249</p><p>Supermarkets, restaurants, catering services-ku bulk pack.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Commercial Wholesaler Oyster Pack (5kg)',1249)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Commercial Wholesaler Oyster Pack (5kg)',1249)">Add to Cart</button></div></div>
+<div class="card"><span class="soon">Coming Soon</span><h3>Reseller Bulk Oyster Pack</h3><p class="wt">10kg Commercial Crate</p><p class="price">₹2,299</p><p>Distributors, vegetable stores, hotel chains-ku largest bulk pack.</p><div class="btnrow"><button class="buybtn" onclick="buyNow('Reseller Bulk Oyster Pack (10kg)',2299)">Buy Now</button><button class="buybtn cartbtn2" onclick="addToCart('Reseller Bulk Oyster Pack (10kg)',2299)">Add to Cart</button></div></div>
 </div>
 </section>
 
@@ -160,14 +174,33 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <p style="margin-top:10px;font-size:.9rem">Business innum start pannala — products coming soon. No fake claims, only honest learning. 🍄</p>
 </div></footer>
 
+<button id="cartFab" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
 <div class="sheet">
 <button class="closebtn" onclick="closeCheckout()" aria-label="Close">×</button>
 <h3 id="coTitle">Checkout</h3>
-<p id="coProduct" style="font-weight:700"></p>
-<div class="note">Honest note: <strong>launch innum aagala, business innum start pannala.</strong> Idhu pre-order / interest confirmation. Payment pannina, WhatsApp-la screenshot anuppi confirm pannanum. Launch date WhatsApp-la solluven.</div>
-<label for="coQty">Quantity</label>
-<input id="coQty" type="number" min="1" max="50" value="1" onchange="calcTotal()" oninput="calcTotal()">
+<div class="steps"><span id="step1" class="on">1. Product / Cart</span><span id="step2">2. Address</span><span id="step3">3. Payment</span></div>
+<div class="note">Honest note: <strong>launch innum aagala, business innum start pannala.</strong> Idhu pre-order / interest confirmation. Address WhatsApp-la enakku varum, payment apram screenshot anuppi confirm pannanum. Launch date WhatsApp-la solluven.</div>
+
+<div id="viewCart" style="display:none">
+<div id="cartItems"></div>
+<div style="margin-top:16px"><div class="totalrow"><span>Subtotal</span><span id="cartSub">₹0</span></div></div>
+<button class="bigbtn" id="cartCheckoutBtn" onclick="goAddress()">Address fill panna po →</button>
+<button class="backbtn" onclick="closeCheckout()">← Continue shopping</button>
+</div>
+
+<div id="viewAddress" style="display:none">
+<p id="coProduct" style="font-weight:700;margin-top:12px"></p>
+<div id="qtyRow"><label for="coQty">Quantity</label>
+<input id="coQty" type="number" min="1" max="50" value="1" onchange="calcTotal()" oninput="calcTotal()"></div>
+<label for="coName">Ungal peyar (Name) *</label>
+<input id="coName" type="text" placeholder="e.g. Kumar" autocomplete="name">
+<label for="coPhone">Phone / WhatsApp number *</label>
+<input id="coPhone" type="tel" placeholder="10 digit number" autocomplete="tel" maxlength="13">
+<label for="coAddress">Delivery address *</label>
+<textarea id="coAddress" placeholder="Door no, street, area, city"></textarea>
+<label for="coPin">Pincode *</label>
+<input id="coPin" type="text" inputmode="numeric" placeholder="6 digit pincode" maxlength="6">
 <label for="coZone">Delivery Zone</label>
 <select id="coZone" onchange="calcTotal()">
 <option value="30">Local (Coimbatore / Tiruppur) — ₹30</option>
@@ -180,7 +213,17 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <div class="totalrow grand"><span>Total</span><span id="coTotal">₹0</span></div>
 <p style="font-size:.85rem;color:var(--muted)">₹600 mela order-ku delivery FREE.</p>
 </div>
-<label>Payment Method — select pannunga</label>
+<p class="err" id="addrErr"></p>
+<button class="bigbtn" onclick="submitAddress()">Address confirm → Payment</button>
+<button class="backbtn" onclick="backToCart()">← Back</button>
+</div>
+
+<div id="viewPay" style="display:none">
+<p style="font-weight:700;margin-top:12px">Step 1: Address-a enakku WhatsApp-la anuppunga</p>
+<p style="font-size:.92rem;color:var(--muted)">Button click panna WhatsApp open aagum, order + address ready-aa irukkum. Send pannitu indha page-ku thirumba vaanga, apram payment pannunga.</p>
+<a class="btn wa" id="waAddress" href="#" target="_blank" rel="noopener" onclick="addressSent()" style="display:block;text-align:center;margin:14px 0 0">WhatsApp-la address anuppuren</a>
+<div id="paySection" style="opacity:.45;pointer-events:none">
+<label style="margin-top:22px">Step 2: Payment Method — select pannunga</label>
 <div class="paymethods">
 <button type="button" onclick="selectPay(this,'GPay')">GPay</button>
 <button type="button" onclick="selectPay(this,'PhonePe')">PhonePe</button>
@@ -195,16 +238,39 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <a class="btn wa" id="waConfirm" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;margin:16px 0 0">Payment panniten, WhatsApp-la screenshot anupuren</a>
 </div>
 </div>
+<button class="backbtn" onclick="showView('address')">← Address change panna</button>
+</div>
+
+</div>
 </div>
 <script>
-var coName='',coPrice=0,coMethod='';
+var cart=[],orderItems=[],coMethod='',fromCart=false;
+var SHEET_ENDPOINT=''; // Apps Script Web app URL paste panna, order Google Sheet-la save aagum
+var sheetSaved=false;
 function fmt(n){return '₹'+n.toLocaleString('en-IN')}
-function openCheckout(name,price){coName=name;coPrice=price;coMethod='';document.getElementById('coProduct').textContent=name+' — '+fmt(price);document.getElementById('coQty').value=1;document.getElementById('qrArea').style.display='none';document.querySelectorAll('.paymethods button').forEach(function(b){b.classList.remove('sel')});calcTotal();document.getElementById('checkoutModal').classList.add('open')}
-function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open')}
-function calcTotal(){var q=Math.max(1,parseInt(document.getElementById('coQty').value)||1);var sub=coPrice*q;var del=sub>600?0:parseInt(document.getElementById('coZone').value);document.getElementById('coSub').textContent=fmt(sub);document.getElementById('coDel').textContent=del===0?'FREE':fmt(del);document.getElementById('coTotal').textContent=fmt(sub+del);document.getElementById('qrAmount').textContent='Pay: '+fmt(sub+del);document.getElementById('upiPay').href='upi://pay?pa=jneelan145@oksbi&pn=NEELAN%20J&am='+(sub+del)+'&cu=INR&tn='+encodeURIComponent('NK Mushroom '+coName);updateWa(q,sub,del);return sub+del}
-function selectPay(btn,method){coMethod=method;document.querySelectorAll('.paymethods button').forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel');document.getElementById('qrTitle').textContent=method+' QR scan panni pay pannunga';document.getElementById('qrArea').style.display='block';calcTotal()}
-function updateWa(q,sub,del){var zone=document.getElementById('coZone').selectedOptions[0].text;var msg='Hello NK Mushroom, naan pre-order panniten.\nProduct: '+coName+'\nQuantity: '+q+'\nDelivery: '+zone+'\nTotal: '+fmt(sub+del)+'\nPayment method: '+(coMethod||'-')+'\nPayment screenshot anupuren.';document.getElementById('waConfirm').href='https://wa.me/918778933656?text='+encodeURIComponent(msg)}
-document.getElementById('checkoutModal').addEventListener('click',function(e){if(e.target===this)closeCheckout()});
+function el(id){return document.getElementById(id)}
+function cartQty(){return cart.reduce(function(a,i){return a+i.qty},0)}
+function updateFab(){el('cartCount').textContent=cartQty();el('cartFab').style.display=cartQty()?'block':'none'}
+function addToCart(name,price){var f=cart.find(function(i){return i.name===name});if(f)f.qty++;else cart.push({name:name,price:price,qty:1});updateFab();openCart()}
+function buyNow(name,price){fromCart=false;orderItems=[{name:name,price:price,qty:1}];el('coQty').value=1;el('qtyRow').style.display='block';openModal();showView('address')}
+function openCart(){fromCart=true;openModal();showView('cart');renderCart()}
+function openModal(){coMethod='';el('qrArea').style.display='none';document.querySelectorAll('.paymethods button').forEach(function(b){b.classList.remove('sel')});el('paySection').style.opacity='.45';el('paySection').style.pointerEvents='none';el('checkoutModal').classList.add('open')}
+function closeCheckout(){el('checkoutModal').classList.remove('open')}
+function showView(v){el('viewCart').style.display=v==='cart'?'block':'none';el('viewAddress').style.display=v==='address'?'block':'none';el('viewPay').style.display=v==='pay'?'block':'none';el('step1').className=v==='cart'?'on':'';el('step2').className=v==='address'?'on':'';el('step3').className=v==='pay'?'on':'';el('coTitle').textContent=v==='cart'?'Ungal Cart 🛒':(v==='address'?'Delivery Address':'Payment');if(v==='address')calcTotal()}
+function renderCart(){var h='';if(!cart.length)h='<p style="margin-top:14px">Cart empty. Product select panni Add to Cart pannunga.</p>';cart.forEach(function(i,idx){h+='<div class="cartitem"><div><strong>'+i.name+'</strong><br>'+fmt(i.price)+' × '+i.qty+' = <strong>'+fmt(i.price*i.qty)+'</strong></div><div><button class="qtybtn" onclick="chgQty('+idx+',-1)">−</button> '+i.qty+' <button class="qtybtn" onclick="chgQty('+idx+',1)">+</button></div></div>'});el('cartItems').innerHTML=h;el('cartSub').textContent=fmt(cart.reduce(function(a,i){return a+i.price*i.qty},0));el('cartCheckoutBtn').disabled=!cart.length}
+function chgQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);updateFab();renderCart()}
+function goAddress(){if(!cart.length)return;orderItems=cart.map(function(i){return{name:i.name,price:i.price,qty:i.qty}});el('qtyRow').style.display='none';showView('address')}
+function backToCart(){if(fromCart){showView('cart');renderCart()}else closeCheckout()}
+function itemsSubtotal(){if(!fromCart&&orderItems.length===1)orderItems[0].qty=Math.max(1,parseInt(el('coQty').value)||1);return orderItems.reduce(function(a,i){return a+i.price*i.qty},0)}
+function calcTotal(){var sub=itemsSubtotal();var del=sub>600?0:parseInt(el('coZone').value);el('coProduct').textContent=orderItems.map(function(i){return i.name+' × '+i.qty}).join(', ');el('coSub').textContent=fmt(sub);el('coDel').textContent=del===0?'FREE':fmt(del);el('coTotal').textContent=fmt(sub+del);el('qrAmount').textContent='Pay: '+fmt(sub+del);el('upiPay').href='upi://pay?pa=jneelan145@oksbi&pn=NEELAN%20J&am='+(sub+del)+'&cu=INR&tn='+encodeURIComponent('NK Mushroom pre-order');updateWa(sub,del);return sub+del}
+function cust(){var ph=el('coPhone').value.replace(/\D/g,'');if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);return{name:el('coName').value.trim(),phone:ph,address:el('coAddress').value.trim(),pin:el('coPin').value.trim()}}
+function saveToSheet(){if(sheetSaved||!SHEET_ENDPOINT)return;sheetSaved=true;var c=cust();var sub=itemsSubtotal();var del=sub>600?0:parseInt(el('coZone').value);fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:c.name,phone:c.phone,address:c.address,pincode:c.pin,product:orderItems.map(function(i){return i.name+' x '+i.qty}).join(', '),amount:sub+del,paymentMethod:coMethod||'',status:'Payment pending - WhatsApp screenshot varanum'})}).catch(function(){sheetSaved=false})}
+function submitAddress(){var c=cust(),e=el('addrErr'),msg='';if(c.name.length<3)msg='Peyar correct-aa podunga.';else if(!/^[6-9]\d{9}$/.test(c.phone))msg='10 digit phone number correct-aa podunga.';else if(c.address.length<10)msg='Address full-aa podunga (door no, street, area, city).';else if(!/^\d{6}$/.test(c.pin))msg='6 digit pincode correct-aa podunga.';if(msg){e.textContent=msg;e.style.display='block';return}e.style.display='none';calcTotal();saveToSheet();showView('pay')}
+function orderMsg(sub,del,extra){var c=cust();var zone=el('coZone').selectedOptions[0].text;var lines=orderItems.map(function(i){return '- '+i.name+' × '+i.qty+' = '+fmt(i.price*i.qty)}).join('\n');return 'Hello NK Mushroom, naan pre-order panna varen.\n'+lines+'\nSubtotal: '+fmt(sub)+'\nDelivery ('+zone+'): '+(del===0?'FREE':fmt(del))+'\nTotal: '+fmt(sub+del)+'\n\nPeyar: '+c.name+'\nPhone: '+c.phone+'\nAddress: '+c.address+'\nPincode: '+c.pin+(extra||'')}
+function updateWa(sub,del){el('waAddress').href='https://wa.me/918778933656?text='+encodeURIComponent(orderMsg(sub,del,'\n\nAddress anuppiten, ippo payment pannuren.'));el('waConfirm').href='https://wa.me/918778933656?text='+encodeURIComponent(orderMsg(sub,del,'\nPayment method: '+(coMethod||'-')+'\nPayment panniten, screenshot anupuren.'))}
+function addressSent(){el('paySection').style.opacity='1';el('paySection').style.pointerEvents='auto'}
+function selectPay(btn,method){coMethod=method;document.querySelectorAll('.paymethods button').forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel');el('qrTitle').textContent=method+' QR scan panni pay pannunga';el('qrArea').style.display='block';calcTotal()}
+el('checkoutModal').addEventListener('click',function(e){if(e.target===this)closeCheckout()});
 </script>
 </body>
 </html>
