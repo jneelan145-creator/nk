@@ -229,6 +229,8 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <a class="btn wa" id="waAddress" href="#" target="_blank" rel="noopener" onclick="addressSent()" style="display:block;text-align:center;margin:14px 0 0">WhatsApp-la address anuppuren</a>
 <div id="paySection" style="opacity:.45;pointer-events:none">
 <label style="margin-top:22px">Step 2: Payment Method — select pannunga</label>
+<button type="button" id="razorpayBtn" disabled style="display:block;width:100%;text-align:center;background:#e8e8e8;color:#666;border:0;font:inherit;font-weight:800;padding:14px;border-radius:12px;margin-top:14px;cursor:not-allowed">Razorpay-la Pay Pannunga — Coming Soon</button>
+<p style="font-size:.88rem;color:var(--muted);margin-top:8px">Razorpay account activation mudinja indha button live aagum. Ippo keezha QR-la pay pannunga.</p>
 <div class="paymethods">
 <button type="button" onclick="selectPay(this,'GPay')">GPay</button>
 <button type="button" onclick="selectPay(this,'PhonePe')">PhonePe</button>
@@ -250,7 +252,8 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 </div>
 <script>
 var cart=[],orderItems=[],coMethod='',fromCart=false;
-var SHEET_ENDPOINT=''; // Apps Script Web app URL paste panna, order Google Sheet-la save aagum
+var SHEET_ENDPOINT='';
+var RAZORPAY_ENABLED=false; // KYC activation + Vercel env keys set aana apram true pannanum. Key secret inga poda koodadhu. // Apps Script Web app URL paste panna, order Google Sheet-la save aagum
 var sheetSaved=false;
 function fmt(n){return '₹'+n.toLocaleString('en-IN')}
 function el(id){return document.getElementById(id)}
