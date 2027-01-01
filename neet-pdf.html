@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NK Activities | Physical Chemistry Notes PDF – ₹29</title>
+<meta name="description" content="NEET Physical Chemistry handwritten formula + revision notes by NK Activities. 14 pages, free 4-page sample, full PDF just ₹29.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f2e1f;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;color:#14261b;max-width:520px;width:100%;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:.5px;color:#1b4332}
+h1{font-size:1.55rem;margin:12px 0 6px}
+p{color:#44554a;line-height:1.55;margin:8px 0}
+.price{font-size:2rem;font-weight:900;color:#1b7a43;margin:14px 0 2px}
+.btn{display:block;width:100%;text-decoration:none;background:#1b7a43;color:#fff;border:0;font:inherit;font-weight:800;font-size:1.1rem;padding:16px;border-radius:14px;margin-top:16px;cursor:pointer}
+.btn2{background:#eef5f0;color:#1b4332;border:2px solid #1b4332}
+.small{font-size:.85rem;color:#7a8a7f}
+ul{text-align:left;color:#44554a;line-height:1.7;margin:14px auto;max-width:400px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">NK ACTIVITIES</div>
+<h1>Physical Chemistry Notes PDF</h1>
+<p>Ennoda own <strong>handwritten notes</strong> – 14 pages<br>Formula + Revision, ella mukkiyamana chapter-um</p>
+<ul>
+<li>Basic Concepts, Atomic Structure, Redox</li>
+<li>Equilibrium, Thermodynamics, Solutions</li>
+<li>Chemical Kinetics, Electrochemistry</li>
+</ul>
+<p>पहले 4 page free sample dekho, phir full PDF lo.<br>First see the free 4-page sample, then buy the full PDF.</p>
+<button class="btn btn2" id="sample">📄 Free Sample Download (4 Pages)</button>
+<div class="price">₹29 <span style="font-size:1rem;color:#44554a">only</span></div>
+<a class="btn" href="https://rzp.io/rzp/baz8wtJP">🛒 Buy Now – ₹29 (UPI / Card)</a>
+<p class="small">Payment mudinja udane PDF download page varum. / Payment ke baad turant PDF milega. / Instant PDF after payment.</p>
+<p class="small">Problem-na WhatsApp: 8946061901</p>
+</div>
+<script>
+document.getElementById('sample').addEventListener('click', async function(){
+  var btn=this; btn.disabled=true; btn.textContent='⏳ Sample ready aagudhu...';
+  try{
+    var r=await fetch('/files/pc-sample.b64');
+    if(!r.ok) throw new Error('fetch');
+    var t=(await r.text()).replace(/\s+/g,'');
+    var bin=atob(t), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download='NK-Physical-Chemistry-Sample.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    btn.textContent='✅ Sample Download Aayiduchu';
+  }catch(e){
+    btn.disabled=false; btn.textContent='📄 Free Sample Download (4 Pages)';
+  }
+});
+</script>
+</body>
+</html>

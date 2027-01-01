@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>NK Activities | PDF Download</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f2e1f;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;color:#14261b;max-width:480px;width:100%;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:.5px;color:#1b4332}
+.tick{font-size:3rem;margin:14px 0 4px}
+h1{font-size:1.5rem;margin:6px 0}
+p{color:#44554a;line-height:1.55;margin:8px 0}
+.btn{display:block;width:100%;background:#1b7a43;color:#fff;border:0;font:inherit;font-weight:800;font-size:1.1rem;padding:16px;border-radius:14px;margin-top:20px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.small{font-size:.85rem;color:#7a8a7f}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">NK ACTIVITIES</div>
+<div class="tick">✅</div>
+<h1>Payment Success!</h1>
+<p><strong>PDF download pannunga 👇</strong><br>Physical Chemistry Handwritten Notes (14 Pages)</p>
+<p>Payment ho gaya, PDF download karo.<br>Payment done, download your PDF.</p>
+<button class="btn" id="dl">📥 PDF Download Pannunga</button>
+<p class="small" id="msg">Download start aagala-na, button-a marubadiyum tap pannunga. / If download does not start, tap again.</p>
+<p class="small">Problem-na WhatsApp: 8946061901</p>
+</div>
+<script>
+document.getElementById('dl').addEventListener('click', async function(){
+  var btn=this, msg=document.getElementById('msg');
+  btn.disabled=true; btn.textContent='⏳ Download ready aagudhu...';
+  try{
+    var r=await fetch('/files/pc-notes-cbebd94d8990a307.b64');
+    if(!r.ok) throw new Error('fetch');
+    var t=(await r.text()).replace(/\s+/g,'');
+    var bin=atob(t), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download='NK-Physical-Chemistry-Notes.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    btn.textContent='✅ Download Start Aayiduchu';
+    msg.textContent='PDF unga phone Downloads-la irukkum. All the best for NEET! 🎓';
+  }catch(e){
+    btn.disabled=false; btn.textContent='📥 PDF Download Pannunga';
+    msg.textContent='Download aagala, internet check panni marubadiyum try pannunga.';
+  }
+});
+</script>
+</body>
+</html>
