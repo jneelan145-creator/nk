@@ -9,7 +9,7 @@ function doPost(e) {
   var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Orders');
   sheet.appendRow([new Date(), d.name || '', d.phone || '', d.address || '',
     d.pincode || '', d.product || '', d.amount || '', d.paymentMethod || '',
-    d.status || 'Payment pending']);
+    d.status || 'Order received - Payment pending', d.trackId || '']);
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
