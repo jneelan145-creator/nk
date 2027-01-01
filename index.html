@@ -229,8 +229,8 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <a class="btn wa" id="waAddress" href="#" target="_blank" rel="noopener" onclick="addressSent()" style="display:block;text-align:center;margin:14px 0 0">WhatsApp-la address anuppuren</a>
 <div id="paySection" style="opacity:.45;pointer-events:none">
 <label style="margin-top:22px">Step 2: Payment Method — select pannunga</label>
-<button type="button" id="razorpayBtn" disabled style="display:block;width:100%;text-align:center;background:#e8e8e8;color:#666;border:0;font:inherit;font-weight:800;padding:14px;border-radius:12px;margin-top:14px;cursor:not-allowed">Razorpay-la Pay Pannunga — Coming Soon</button>
-<p style="font-size:.88rem;color:var(--muted);margin-top:8px">Razorpay account activation mudinja indha button live aagum. Ippo keezha QR-la pay pannunga.</p>
+<a id="razorpayBtn" href="https://rzp.io/rzp/0N2AezY" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;background:#0b3d91;color:#fff;text-decoration:none;font:inherit;font-weight:800;padding:14px;border-radius:12px;margin-top:14px">Razorpay-la Pay Pannunga</a>
+<p id="razorpayNote" style="font-size:.88rem;color:var(--muted);margin-top:8px">Razorpay page-la unga order total amount-a correct-a enter panni pay pannunga. Illa keezha QR-la-yum pay pannalam.</p>
 <div class="paymethods">
 <button type="button" onclick="selectPay(this,'GPay')">GPay</button>
 <button type="button" onclick="selectPay(this,'PhonePe')">PhonePe</button>
@@ -253,7 +253,7 @@ footer{background:var(--forest);color:#e8f5e9;padding:40px 0;margin-top:30px}foo
 <script>
 var cart=[],orderItems=[],coMethod='',fromCart=false;
 var SHEET_ENDPOINT='';
-var RAZORPAY_ENABLED=false; // KYC activation + Vercel env keys set aana apram true pannanum. Key secret inga poda koodadhu. // Apps Script Web app URL paste panna, order Google Sheet-la save aagum
+var RAZORPAY_ENABLED=true; var RAZORPAY_LINK='https://rzp.io/rzp/0N2AezY'; // Payment Page, customer exact total enter pannanum // Apps Script Web app URL paste panna, order Google Sheet-la save aagum
 var sheetSaved=false;
 function fmt(n){return '₹'+n.toLocaleString('en-IN')}
 function el(id){return document.getElementById(id)}
@@ -270,7 +270,7 @@ function chgQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);up
 function goAddress(){if(!cart.length)return;orderItems=cart.map(function(i){return{name:i.name,price:i.price,qty:i.qty}});el('qtyRow').style.display='none';showView('address')}
 function backToCart(){if(fromCart){showView('cart');renderCart()}else closeCheckout()}
 function itemsSubtotal(){if(!fromCart&&orderItems.length===1)orderItems[0].qty=Math.max(1,parseInt(el('coQty').value)||1);return orderItems.reduce(function(a,i){return a+i.price*i.qty},0)}
-function calcTotal(){var sub=itemsSubtotal();var del=sub>600?0:parseInt(el('coZone').value);el('coProduct').textContent=orderItems.map(function(i){return i.name+' × '+i.qty}).join(', ');el('coSub').textContent=fmt(sub);el('coDel').textContent=del===0?'FREE':fmt(del);el('coTotal').textContent=fmt(sub+del);el('qrAmount').textContent='Pay: '+fmt(sub+del);el('upiPay').href='upi://pay?pa=jneelan145@oksbi&pn=NEELAN%20J&am='+(sub+del)+'&cu=INR&tn='+encodeURIComponent('NK Mushroom pre-order');updateWa(sub,del);return sub+del}
+function calcTotal(){var sub=itemsSubtotal();var del=sub>600?0:parseInt(el('coZone').value);el('coProduct').textContent=orderItems.map(function(i){return i.name+' × '+i.qty}).join(', ');el('coSub').textContent=fmt(sub);el('coDel').textContent=del===0?'FREE':fmt(del);el('coTotal').textContent=fmt(sub+del);el('qrAmount').textContent='Pay: '+fmt(sub+del);el('razorpayNote').textContent='Razorpay page-la exact order total '+fmt(sub+del)+' enter panni pay pannunga. Illa keezha QR-la-yum pay pannalam.';el('upiPay').href='upi://pay?pa=jneelan145@oksbi&pn=NEELAN%20J&am='+(sub+del)+'&cu=INR&tn='+encodeURIComponent('NK Mushroom pre-order');updateWa(sub,del);return sub+del}
 function cust(){var ph=el('coPhone').value.replace(/\D/g,'');if(ph.length===12&&ph.indexOf('91')===0)ph=ph.slice(2);return{name:el('coName').value.trim(),phone:ph,address:el('coAddress').value.trim(),pin:el('coPin').value.trim()}}
 function saveToSheet(){if(sheetSaved||!SHEET_ENDPOINT)return;sheetSaved=true;var c=cust();var sub=itemsSubtotal();var del=sub>600?0:parseInt(el('coZone').value);fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:c.name,phone:c.phone,address:c.address,pincode:c.pin,product:orderItems.map(function(i){return i.name+' x '+i.qty}).join(', '),amount:sub+del,paymentMethod:coMethod||'',status:'Payment pending - WhatsApp screenshot varanum'})}).catch(function(){sheetSaved=false})}
 function submitAddress(){var c=cust(),e=el('addrErr'),msg='';if(c.name.length<3)msg='Peyar correct-aa podunga.';else if(!/^[6-9]\d{9}$/.test(c.phone))msg='10 digit phone number correct-aa podunga.';else if(c.address.length<10)msg='Address full-aa podunga (door no, street, area, city).';else if(!/^\d{6}$/.test(c.pin))msg='6 digit pincode correct-aa podunga.';if(msg){e.textContent=msg;e.style.display='block';return}e.style.display='none';calcTotal();saveToSheet();showView('pay')}
